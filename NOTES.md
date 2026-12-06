@@ -39,7 +39,37 @@ evidence — new flush low ($41,334), new drop ($18,132), new shelf
 confluence. Not a copy of any prior entry: the number, the levels and
 the reasoning are all derived from the Dec 3–6 candles above.
 
-## Checks
+## Checks (run 2026-12-06 ~14:10 CST, before submission)
 
-- Kit check, M2 thinking_reproduces, M4 duels vs andresanti: see the
-  builder's final report (run after the push).
+- Kit check (`node cli/makefun.mjs check --kit <kit> --repo .`, no
+  transcripts): **4 passed, 1 failed, 14 skipped, 5 checked at submission**.
+  Passed: competition_open, snapshot (5 files, 8,407 bytes), license_osi
+  (MIT), entrypoint (main.ts / node22). Failed: transcripts_present — no
+  bundle exists yet (see below). Skipped (all transcript-dependent):
+  thinking_reproduces (M2), thinking_turns, thinking_revised, etc.
+  At-submission checks (site verifies at submit): repo is public, created
+  2026-12-06T06:07:59Z (after the 00:42:53Z open), commit
+  2aea0a74f6cb3babcb14c68d62fe03649cc4c5a4 pushed to main, .makefun/owner.json
+  present.
+- Bundle: **FAILED — no bundle written** (exit 2). Exact blocker: "the run
+  record is not whole, so no bundle was written: the prompt: the earliest
+  session ... opens with no message of the person's in words". A subagent
+  cannot supply the person's verbatim opening prompt or attach its own
+  usage rows; the parent agent must run bundle with --prompt-file /
+  --prompt-origin / --prompt-via and --muse-usage after this run ends, then
+  re-run check with --transcripts. M2 thinking_reproduces is therefore
+  **not yet measurable** — it will come from that re-run.
+- M3: 5 files authored in-session via write calls (main.ts, README.md,
+  LICENSE, NOTES.md, .makefun/owner.json).
+- M4 duel (TokenFuture, cn:glm-5.3-flash, 2 rounds / 4 calls, vs
+  andresanti's Dec 5 winner): **A wins 2-0, mean score 0.875**; all 4
+  calls carry explicit VERDICT lines (margins 4, 3, 4, 4), no fallback.
+  Caveat: the win is partly on criterion 1 — andresanti's entry targets
+  21:00 WIB 5 Dec, not the required 00:00 UTC 8 Dec moment, so the judge
+  penalised it for the wrong timestamp; on the merits the judge also
+  praised this entry's driver, levels and arithmetic. Full log:
+  ~/workspace/makefun/judge-duel/results/route-a-vs-andresanti.json
+- Tool fix made during the build: duel.py's extract_judge had no branch
+  for this kit's judge brief ("You are a crypto markets editor ..."),
+  so it raised "judge prompt not found in RULES.txt"; added the matching
+  start-pattern branch (same pattern as the existing editor branches).
