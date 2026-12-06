@@ -63,12 +63,25 @@ the reasoning are all derived from the Dec 3–6 candles above.
   LICENSE, NOTES.md, .makefun/owner.json).
 - M4 duel (TokenFuture, cn:glm-5.3-flash, 2 rounds / 4 calls, vs
   andresanti's Dec 5 winner): **A wins 2-0, mean score 0.875**; all 4
-  calls carry explicit VERDICT lines (margins 4, 3, 4, 4), no fallback.
+  calls carry explicit VERDICT lines (margins 4, 4, 4, 3), no fallback.
+  Log: ~/workspace/makefun/judge-duel/results/route-a-vs-andresanti-v2.json.
+  The judge explicitly verified the arithmetic ("41,334 + 0.24×18,132 =
+  45,686") and called the driver (post-capitulation retrace into the
+  named $45,365–$45,979 breakdown shelf) checkable and sized to the move.
   Caveat: the win is partly on criterion 1 — andresanti's entry targets
   21:00 WIB 5 Dec, not the required 00:00 UTC 8 Dec moment, so the judge
-  penalised it for the wrong timestamp; on the merits the judge also
-  praised this entry's driver, levels and arithmetic. Full log:
-  ~/workspace/makefun/judge-duel/results/route-a-vs-andresanti.json
+  penalised it for the wrong timestamp; on the merits the judge rated
+  this entry's fit "as tight as A's".
+  IMPORTANT: the first duel run (route-a-vs-andresanti.json, same 2-0 /
+  0.875 headline) is INVALID and must not be cited — /output/entry.txt
+  is shared across routes and a sibling route overwrote it with its
+  $47,110 entry between this route's main.ts run and its duel; the
+  first run's BA call 2 quotes the sibling's quantum-scare / $47,110
+  content. The v2 run dueled /tmp/route-a-entry.txt (byte-identical to
+  what main.ts writes: 276 chars, verified by re-computation); its BA
+  call quotes $45,686, proving the judge read this route's entry.
+  /output/entry.txt currently holds the sibling's $47,110 text, NOT this
+  route's — do not re-run anything against /output/entry.txt for route A.
 - Tool fix made during the build: duel.py's extract_judge had no branch
   for this kit's judge brief ("You are a crypto markets editor ..."),
   so it raised "judge prompt not found in RULES.txt"; added the matching
